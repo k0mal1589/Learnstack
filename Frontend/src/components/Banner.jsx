@@ -3,6 +3,7 @@ import banner from "../../public/Banner.png";
 import axios from "axios";
 import { useAuth } from "../context/AuthProvider";
 import { useState} from "react";
+import toast, { Toaster } from "react-hot-toast";
 
 
 function Banner() {
@@ -10,23 +11,35 @@ function Banner() {
   const [isSubscribed, setIsSubscribed] = useState(false);
   console.log("Logged-in user:", authUser);
 
-  const handleSubscribe = async () => {
-    const mail = authUser?.email; // use logged-in email directly
-    if (!mail) {
-      alert("You must be logged in to subscribe");
-      return;
-    }
+  
 
-    try {
-      const res = await axios.post("http://localhost:4001/subscribe", { mail });
-      alert(res.data.message);
-      setIsSubscribed(true);
-    } catch (err) {
-      console.error("Subscribe error:", err.response?.data || err);
-      alert(err.response?.data?.message || "Something went wrong");
+const handleSubscribe = async () => {
+  const mail = authUser?.email;
 
-    }
-  };
+  if (!mail) {
+    toast.error("You must be logged in to subscribe");
+    return;
+  }
+
+  if (isSubscribed) {
+    toast.success("You are already subscribed");
+    return;
+  }
+
+  try {
+    const res = await axios.post("http://localhost:4001/subscribe", { mail });
+
+    toast.success(res.data.message || "Subscribed successfully 🎉");
+    setIsSubscribed(true);
+  } catch (err) {
+    console.error("Subscribe error:", err.response?.data || err);
+
+    toast.error(
+      err.response?.data?.message || "Subscription failed"
+    );
+  }
+};
+
 
   return (
     <div className="max-w-screen-2xl container mx-auto md:px-20 px-4 flex flex-col md:flex-row my-10">

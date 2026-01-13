@@ -8,6 +8,9 @@ import { useAuth } from "./context/AuthProvider";
 import Contact from "./components/Contact";
 import About from "./components/About";
 import AddBook from "./components/Addbook";
+import ForgotPassword from "./components/Forgotpassword";
+import ResetPassword from "./components/Resetpassword";
+
 
 function App() {
   const [authUser, setAuthUser] = useAuth();
@@ -27,6 +30,10 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/about" element={<About />} />
           <Route path="/add-book" element={<AddBook />} />
+          
+         <Route path="/reset-password/:token" element={<ResetPassword />} />
+         
+
         </Routes>
         <Toaster />
       </div>

@@ -22,11 +22,11 @@ function Contact() {
         message: data.message,
       });
 
-      toast.success("Message sent successfully 🚀");
+      toast.success("Message sent successfully ");
       reset();
     } catch (error) {
       console.error(error);
-      toast.error("Failed to send message ❌");
+      toast.error("Failed to send message ");
     }
   };
 
